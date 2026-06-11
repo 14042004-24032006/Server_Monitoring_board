@@ -1,74 +1,63 @@
-STEP 1 — Create Project Folder
-Open terminal:
-mkdir server-monitor-dashboard
-cd server-monitor-dashboard
+# Server Monitoring Dashboard
 
-STEP 2 — Create Backend
-mkdir backend
-cd backend
-npm init -y
+A cloud-based Server Monitoring Dashboard that displays real-time system metrics such as:
 
-STEP 3 — Install Backend Packages
-npm install express cors systeminformation
+- CPU Utilization
+- RAM Usage
+- Disk Usage
+- Network Statistics
+- System Uptime
 
-What is systeminformation?
-A Node package that reads:
-    CPU
-    RAM
-    disk
-    OS
-    uptime from the system.
+## Tech Stack
 
-STEP 4 — Create server.js
-Create file:
-backend/server.js
-run cmd: node server.js
+### Frontend
+- React.js
 
-//frontend
-STEP 1 — Go Back to Root Folder
-Open new terminal.
-From backend folder:
-cd ..
-Now you should be inside:
-server-monitor-dashboard
+### Backend
+- Node.js
+- Express.js
 
-STEP 2 — Create React Frontend
-Run:
-npx create-react-app frontend
-It takes few minutes.
+### Cloud & DevOps
+- AWS EC2
+- AWS VPC
+- GitHub
 
-STEP 3 — Enter Frontend Folder
-cd frontend
+## Architecture Diagram
 
-STEP 4 — Install Axios
-Axios helps React call backend APIs.
-npm install axios
+![AWS Architecture](images/server_monitoring.png)
 
-STEP 5 — Open React App
-Start frontend:
-npm start
+## Deployment Architecture
 
-Browser opens:
-http://localhost:3000
-Default React page appears.
+- Created a custom AWS VPC.
+- Deployed both Frontend and Backend on a single Amazon EC2 instance.
+- Frontend serves the monitoring dashboard UI.
+- Backend collects and exposes server metrics through REST APIs.
+- Dashboard displays CPU, RAM, Disk, Network, and Uptime information in real time.
+- Application is accessible through the EC2 public IP address.
 
-==========================================
-Phase 2 — Push Project to GitHub
-Create repo in GitHub
+## Features
 
-Example repo name:
+- Real-time resource monitoring
+- CPU utilization tracking
+- RAM usage monitoring
+- Disk usage statistics
+- Network activity monitoring
+- System uptime monitoring
+- Responsive dashboard UI
 
-server-monitor-dashboard
-Initialize Git
+## Project Workflow
 
-From project root:
+1. User accesses the dashboard through the browser.
+2. Frontend sends requests to backend APIs.
+3. Backend collects system resource information.
+4. Metrics are returned to the frontend.
+5. Dashboard updates and displays the latest server status.
 
-git init
-git add .
-git commit -m "Initial Commit"
-Connect GitHub Repo
-git branch -M main
+## Future Enhancements
 
-git remote add origin YOUR_REPO_URL
-
-git push -u origin main
+- Docker Containerization
+- Kubernetes Deployment
+- Multi-Server Monitoring
+- Alert Notifications
+- Auto Scaling
+- CloudWatch Integration
